@@ -75,6 +75,7 @@
             android:layout_height="0dp"
             android:layout_weight="10"
             android:backgroundTint="#2563EB"
+            android:onClick="onClick"
             android:text="חזור למסך הראשי"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
