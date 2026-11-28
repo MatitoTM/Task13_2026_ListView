@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Task13_2026_ListView‎"
+rootProject.name = "Task13_2026_ListView"
 include(":app")
