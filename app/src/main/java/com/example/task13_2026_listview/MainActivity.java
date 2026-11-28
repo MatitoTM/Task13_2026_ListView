@@ -9,6 +9,11 @@ import android.widget.RadioGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * מסך הפתיחה של מחשבון בסיסי הספירה.
+ * אחראי על קליטת מספר שלם התחלתי, גודל קפיצה (Step) ובחירת בסיס ספירה (עשרוני, בינארי או הקסדצימלי),
+ * ביצוע בדיקת תקינות לקלט (ולידציה) והעברת הנתונים למסך השני.
+ */
 public class MainActivity extends AppCompatActivity {
 
     EditText etStartNum, etStep;
@@ -24,15 +29,26 @@ public class MainActivity extends AppCompatActivity {
         rgBase = findViewById(R.id.rgBase);
     }
 
+    /**
+     * מטפלת בלחיצה על כפתור "הצג סדרה".
+     * בודקת שהקלטים אינם ריקים וניתנים להמרה למספרים שלמים תקינים, מזהה את הבסיס שנבחר,
+     * ומעבירה את הנתונים אל {@link SecondActivity} באמצעות {@link Intent}.
+     */
     public void onClick(View view) {
+        etStartNum.setHint("הכנס מספר שלם התחלתי");
+        etStartNum.setHintTextColor(Color.parseColor("#64748B"));
+
+        etStep.setHint("הכנס גודל קפיצה (Step)");
+        etStep.setHintTextColor(Color.parseColor("#64748B"));
+
         String startStr = etStartNum.getText().toString();
         String stepStr = etStep.getText().toString();
 
-        if (startStr == null) {
+        if (startStr.isEmpty()) {
             showHintError(etStartNum, "שגיאה: חובה להזין מספר התחלתי");
             return;
         }
-        if (stepStr == null) {
+        if (stepStr.isEmpty()) {
             showHintError(etStep, "שגיאה: חובה להזין גודל קפיצה");
             return;
         }
@@ -74,6 +90,20 @@ public class MainActivity extends AppCompatActivity {
         editText.setText("");
         editText.setHint(errorMessage);
         editText.setHintTextColor(Color.RED);
+    }
+
+    /**
+     * מופעלת בכל פעם שהמסך חוזר לחזית (למשל בחזרה מהמסך השני).
+     * מאפסת את הודעות השגיאה והצבעים של שדות הקלט למצבם המקורי.
+     */
+    protected void onResume() {
+        super.onResume();
+
+        etStartNum.setHint("הכנס מספר שלם התחלתי");
+        etStartNum.setHintTextColor(Color.parseColor("#64748B"));
+
+        etStep.setHint("הכנס גודל קפיצה (Step)");
+        etStep.setHintTextColor(Color.parseColor("#64748B"));
     }
 
 }
