@@ -131,9 +131,11 @@ public class MainActivity extends AppCompatActivity {
 
         etStartNum.setHint("הכנס מספר שלם התחלתי");
         etStartNum.setHintTextColor(Color.parseColor("#64748B"));
+        etStartNum.setText("");
 
         etStep.setHint("הכנס גודל קפיצה (Step)");
         etStep.setHintTextColor(Color.parseColor("#64748B"));
+        etStep.setText("");
     }
 
 }
