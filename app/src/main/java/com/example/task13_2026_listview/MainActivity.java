@@ -53,20 +53,17 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        int startNum;
-        int step;
-        try {
-            startNum = Integer.parseInt(startStr);
-        } catch (NumberFormatException e) {
+        if (!isValidInteger(startStr)) {
             showHintError(etStartNum, "שגיאה: מספר לא תקין");
             return;
         }
-        try {
-            step = Integer.parseInt(stepStr);
-        } catch (NumberFormatException e) {
+        if (!isValidInteger(stepStr)) {
             showHintError(etStep, "שגיאה: מספר לא תקין");
             return;
         }
+
+        int startNum = Integer.parseInt(startStr);
+        int step = Integer.parseInt(stepStr);
 
         int selectedRadioId = rgBase.getCheckedRadioButtonId();
         int base = 10;
@@ -84,6 +81,39 @@ public class MainActivity extends AppCompatActivity {
         intent.putExtra("BASE", base);
         startActivity(intent);
 
+    }
+
+    /**
+     * בודקת האם מחרוזת נתונה מייצגת מספר שלם תקין הניתן להמרה לטיפוס {@code int}, ללא שימוש בחריגות.
+     * הפעולה מוודאת שהמחרוזת אינה ריקה, מאפשרת סימן פלוס או מינוס בתו הראשון בלבד,
+     * בודקת שכל שאר התווים הם ספרות, ומוודאת שהערך אינו חורג מגבולות הטווח של {@link Integer}.
+     *
+     * @return {@code true} אם המחרוזת מייצגת מספר שלם תקין בטווח של {@code int}; אחרת {@code false}.
+     */
+    private boolean isValidInteger(String str) {
+        if (str == null || str.isEmpty()) {
+            return false;
+        }
+
+        int startIndex = 0;
+        if (str.charAt(0) == '-' || str.charAt(0) == '+') {
+            if (str.length() == 1) {
+                return false;
+            }
+            startIndex = 1;
+        }
+
+        for (int i = startIndex; i < str.length(); i++) {
+            if (!Character.isDigit(str.charAt(i))) {
+                return false;
+            }
+        }
+
+        if (str.length() - startIndex > 10) {
+            return false;
+        }
+        long value = Long.parseLong(str);
+        return value >= Integer.MIN_VALUE && value <= Integer.MAX_VALUE;
     }
 
     private void showHintError(EditText editText, String errorMessage) {
